@@ -3,14 +3,16 @@
 A lightweight, extensible PyQt6 IDE skeleton for building language-specific editors on top of a shared shell.
 
 ## Features
-- Top menu bar (File, Edit, View, Theme)
+- Top menu bar (File, Edit, View, Theme, Help)
 - Toolbar
-- Left file browser with navigation controls and bookmarks
+- Left file browser with bookmarks (shown by folder name, not full path; right-click to remove) and a right-click New File/New Folder/Rename/Delete menu on the tree
 - Tabbed editor area with line numbers, current-line highlight, and a syntax-highlighting hook
-- Find/Replace dialog (Ctrl+F)
+- Full Edit menu: Undo, Redo, Cut, Copy, Paste, Find/Replace (Ctrl+F), Indent/Dedent Selection,
+  Comment Selection, and Preferences (Ctrl+,) for editor, console, and theme settings
 - Console/terminal panel, clearly labeled, with an input line wired to the active language provider
 - Status bar with cursor position
 - Generic open/save workflow with error dialogs on failure
+- Documentation pane (View → Toggle Documentation) for reference docs staged in `docs/`, and 16 built-in themes (Theme menu or Preferences → Theme)
 - Window size, splitter layout, and theme persisted across restarts
 
 ## Run
@@ -79,20 +81,18 @@ stem adds a new one. When forking this skeleton, update `build.py`'s
 `--add-data` entry (`themes{sep}themes`) only if you rename the folder.
 
 ## Documentation pane
-A tabbed reference-document reader lives at the far right of the window —
-its own top-level, always-full-height column (a sibling of the file browser
-and the editor/console area, not nested inside either), independently
-resizable and toggled from **View → Toggle Documentation**.
+A tabbed, "DOCUMENTATION"-labeled reader lives at the far right of the
+window — its own top-level, always-full-height column (a sibling of the
+file browser and the editor/console area, not nested inside either),
+independently resizable and toggled from **View → Toggle Documentation**.
 
-Stage plain text (`.txt`), Markdown (`.md`/`.markdown`), or HTML
-(`.html`/`.htm`) files in `docs/`; double-clicking one of them in the file
-browser opens it in this pane (as a new tab, or focuses its tab if already
-open) instead of the normal editor. Files outside `docs/`, or with an
-unsupported extension, still open as ordinary editor tabs. See
-`app/doc_panel.py`'s `DocPanel`.
-
-## Other extension points
-- Expand the file browser with project management features such as new folders, rename, and delete.
+It loads every plain text (`.txt`), Markdown (`.md`/`.markdown`), or HTML
+(`.html`/`.htm`) file already staged in `docs/` automatically the first
+time it's shown, so there's nothing to hunt for. Double-clicking a specific
+one in the file browser opens (or focuses) just that tab instead of the
+normal editor; files outside `docs/`, or with an unsupported extension,
+still open as ordinary editor tabs. If `docs/` is empty, a dialog says so
+instead of opening a blank panel. See `app/doc_panel.py`'s `DocPanel`.
 
 ## Full List of IDEs (and Languages) built with BASE:
 
