@@ -65,6 +65,7 @@ def clean_build_dirs() -> None:
 
 def get_args() -> list[str]:
     system = platform.system()
+    sep = ";" if system == "Windows" else ":"
 
     args = [
         "--name",    APP_NAME,
@@ -72,6 +73,8 @@ def get_args() -> list[str]:
         "--noconfirm",
         "--windowed",
         "--hidden-import", "PyQt6",
+        "--add-data", f"themes{sep}themes",
+        "--add-data", f"docs{sep}docs",
         # Add "--add-data", f"some_icon.svg{sep}." entries here for any
         # bundled assets a language fork introduces.
     ]

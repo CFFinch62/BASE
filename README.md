@@ -58,9 +58,54 @@ through `self.language_provider` for execution, input handling, and highlighting
 `setup.sh` and `run.sh` need no changes when forking. In `build.py`, update
 `APP_NAME` and add `--add-data` entries for any bundled icon/banner assets.
 
+## Themes
+UI themes are data, not code: each theme is a JSON file in `themes/`, loaded by
+`app/themes.py` into a `UITheme` dataclass at startup. The Theme menu and the
+Preferences dialog's Theme tab are both populated from whatever themes were
+found — no code changes needed to add one.
+
+To add a theme, drop a new `<slug>.json` file into `themes/` (see any existing
+file for the full field list: background/foreground/panel/editor/terminal/
+scrollbar/button/input colors plus a nested `"syntax"` object). Any field you
+omit falls back to the built-in Dark theme's value, so a minimal file only
+needs the handful of colors you actually want to change. The filename stem
+(lowercased, `_` for spaces) becomes the theme's internal slug and its menu
+label.
+
+Users (or a future "Save as new theme" feature) can also drop theme files into
+`~/.config/<app>_ide/themes/` — loaded after the bundled set, so a user file
+with the same stem overrides the bundled theme of that name, and any other
+stem adds a new one. When forking this skeleton, update `build.py`'s
+`--add-data` entry (`themes{sep}themes`) only if you rename the folder.
+
+## Documentation pane
+A tabbed reference-document reader lives at the far right of the window —
+its own top-level, always-full-height column (a sibling of the file browser
+and the editor/console area, not nested inside either), independently
+resizable and toggled from **View → Toggle Documentation**.
+
+Stage plain text (`.txt`), Markdown (`.md`/`.markdown`), or HTML
+(`.html`/`.htm`) files in `docs/`; double-clicking one of them in the file
+browser opens it in this pane (as a new tab, or focuses its tab if already
+open) instead of the normal editor. Files outside `docs/`, or with an
+unsupported extension, still open as ordinary editor tabs. See
+`app/doc_panel.py`'s `DocPanel`.
+
 ## Other extension points
 - Expand the file browser with project management features such as new folders, rename, and delete.
-- Add a preferences dialog for editor font size, tab width, etc.
+
+## Full List of IDEs (and Languages) built with BASE:
+
+- **APPLE** (APL), **ASSEMBLE** (ASSEMBLY)
+- **BANTER** (SMALLTALK), **BLADE** (BASIC), **BLAZE** (PASCAL), **BLISS** (EUPHORIA)
+- **CAPSULE** (MODULA-2), **CLASP** (LOGO), **CLJDE** (CLOJURE), **CONS JOB** (SCHEME)
+- **FABLE** (FORTH), **FORTE** (FORTRAN)
+- **GEM** (RUBY), **GLOAT** (C)
+- **HOPPER** (COBOL)
+- **JOT** (HTML/CSS/JS/JSON/XML/MARKDOWN)
+- **LITHP** (LISP), **LOVELACE** (ADA), **LUNA** (LUA)
+- **PROOF** (PROLOG)
+- **SQUEAL** (SQL), **STITCH** (FRANKIE)
 
 ## License
 MIT — see [LICENSE](LICENSE).
